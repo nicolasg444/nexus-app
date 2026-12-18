@@ -1,0 +1,14 @@
+{
+  "name": "nexoaula-portal-comercial",
+  "version": "1.0.0",
+  "description": "Portal comercial oficial de NexoAula y NexoExp — Soluciones Educativas y Analítica de Datos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "deploy": "npx wrangler pages deploy dist --project-name=nexoaula-soluciones"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

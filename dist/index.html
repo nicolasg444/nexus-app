@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoAula &amp; NexoExp — Soluciones Educativas, Gestión Escolar y Laboratorios Virtuales 3D</title>
+  <meta name="description" content="Transforma tu institución educativa con NexoAula (23 módulos de gestión escolar conectados: notas SIEE, SAT, PIAR, Ley 1620 y familias) y NexoExp (55 laboratorios virtuales 2D y 3D WebGL). Agenda tu demo al 305 812 2939." />
+  <meta name="theme-color" content="#08132b" />
+  <meta property="og:title" content="NexoAula &amp; NexoExp — Soluciones Educativas y Analítica de Datos" />
+  <meta property="og:description" content="Suite de gestión escolar con 23 módulos integrados y 55 laboratorios virtuales interactivos 2D y 3D WebGL para instituciones educativas en Colombia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/screenshots/nexoaula-portal.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       BARRA DE NAVEGACIÓN SUPERIOR
+       ======================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-lockup" aria-label="NexoAula y NexoExp Inicio">
+        <span class="brand-logo-box">
+          <img src="./assets/logos/nexoaula-logo.png" alt="NexoAula" width="44" height="36" />
+        </span>
+        <span class="brand-copy">
+          <strong>Nexo<span>Aula</span> <small>&amp; NexoExp</small></strong>
+          <span>Soluciones Educativas y Analítica</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#ecosistema">Ecosistema</a>
+        <a href="#nexoaula">NexoAula</a>
+        <a href="#nexoexp">NexoExp 3D</a>
+        <a href="#galeria">Galería Real</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+573058122939" class="phone-chip" title="Llamar al 305 812 2939">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="mono">305 812 2939</span>
+        </a>
+        <a href="https://wa.me/573058122939?text=Hola%2C%20me%20interesa%20agendar%20una%20demostraci%C3%B3n%20de%20NexoAula%20y%20NexoExp%20para%20mi%20instituci%C3%B3n%20educativa." target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <span>Agendar Demo</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-drawer-links" aria-label="Menú móvil">
+        <a href="#ecosistema">Ecosistema</a>
+        <a href="#nexoaula">NexoAula · Gestión Escolar</a>
+        <a href="#nexoexp">NexoExp · Laboratorios 3D</a>
+        <a href="#galeria">Galería de Pantallas Reales</a>
+        <a href="#planes">Planes e Implementación</a>
+        <a href="#contacto">Cotizar / Contacto</a>
+      </nav>
+      <div class="mobile-drawer-cta">
+        <a href="tel:+573058122939" class="btn btn-outline btn-block">Llamar: 305 812 2939</a>
+        <a href="https://wa.me/573058122939?text=Hola%2C%20deseo%20informaci%C3%B3n%20y%20demostraci%C3%B3n%20de%20NexoAula%20y%20NexoExp." target="_blank" rel="noopener" class="btn btn-whatsapp btn-block">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO EJECUTIVO CON VISOR DUAL EN VIVO
+         ===================================================================== -->
+    <section class="hero" id="inicio">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Tecnología Educativa de Alto Nivel · Colombia</span>
+          </div>
+
+          <h1 class="hero-title">
+            Toda tu gestión escolar y laboratorios <span class="text-gradient">3D interactivos</span> en un ecosistema de clase mundial.
+          </h1>
+
+          <p class="hero-lead">
+            Impulsa la calidad institucional de tu colegio con <strong>NexoAula</strong> (23 módulos conectados a una sola base de datos con analítica preventiva) y <strong>NexoExp</strong> (55 laboratorios virtuales 2D y 3D WebGL). Software real, probado y personalizado con la identidad de tu institución.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="https://wa.me/573058122939?text=Hola%2C%20quiero%20conocer%20NexoAula%20y%20NexoExp%20y%20agendar%20una%20demostraci%C3%B3n%20para%20mi%20instituci%C3%B3n." target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+              <span>Agendar Demo por WhatsApp</span>
+            </a>
+            <a href="#galeria" class="btn btn-glass btn-lg">
+              <span>Ver Capturas Reales</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-contact-strip">
+            <span class="contact-strip-label">Atención directa a instituciones:</span>
+            <a href="tel:+573058122939" class="contact-strip-number mono">+57 305 812 2939</a>
+            <button type="button" class="copy-mini-btn" data-copy-phone title="Copiar número telefónico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visor Interactivo de Producto Real en el Hero -->
+        <div class="hero-stage">
+          <div class="hero-switcher" role="tablist" aria-label="Vista previa de productos">
+            <button type="button" class="hero-switch-btn active" data-hero-view="nexoaula" role="tab" aria-selected="true">
+              <span class="switch-dot switch-dot-gold"></span>
+              <span>NexoAula · Gestión</span>
+            </button>
+            <button type="button" class="hero-switch-btn" data-hero-view="nexoexp3d" role="tab" aria-selected="false">
+              <span class="switch-dot switch-dot-cyan"></span>
+              <span>NexoExp · 3D WebGL</span>
+            </button>
+            <button type="button" class="hero-switch-btn" data-hero-view="sat" role="tab" aria-selected="false">
+              <span class="switch-dot switch-dot-emerald"></span>
+              <span>Analítica SAT</span>
+            </button>
+          </div>
+
+          <div class="browser-frame hero-browser">
+            <div class="browser-chrome">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="chrome-url mono" id="heroBrowserUrl">portal.tuinstitucion.edu.co / nexoaula</div>
+              <button type="button" class="chrome-zoom" id="heroZoomBtn" title="Ampliar captura a pantalla completa">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                <span>Ampliar</span>
+              </button>
+            </div>
+            <div class="browser-viewport">
+              <img id="heroPreviewImg" src="./assets/screenshots/nexoaula-portal.jpg" alt="Vista real de NexoAula Portal Institucional" width="1440" height="900" loading="eager" />
+            </div>
+          </div>
+
+          <!-- Tarjetas flotantes de impacto -->
+          <div class="hero-float-cards">
+            <div class="float-pill">
+              <strong class="mono">23</strong>
+              <span>Módulos escolares integrados</span>
+            </div>
+            <div class="float-pill">
+              <strong class="mono">55</strong>
+              <span>Laboratorios 2D y 3D WebGL</span>
+            </div>
+            <div class="float-pill">
+              <strong class="mono">100%</strong>
+              <span>Web · Computador y celular</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CINTA DE CUMPLIMIENTO NORMATIVO E IMPACTO INSTITUCIONAL
+         ===================================================================== -->
+    <section class="trust-band" id="ecosistema">
+      <div class="container">
+        <div class="kpi-strip">
+          <div class="kpi-card reveal">
+            <span class="kpi-num mono" data-count="23">23</span>
+            <span class="kpi-label">Módulos Institucionales</span>
+            <span class="kpi-sub">Conectados a un único directorio SIMAT</span>
+          </div>
+          <div class="kpi-card reveal">
+            <span class="kpi-num mono" data-count="55">55</span>
+            <span class="kpi-label">Laboratorios Virtuales</span>
+            <span class="kpi-sub">47 simuladores 2D + 8 entornos 3D WebGL</span>
+          </div>
+          <div class="kpi-card reveal">
+            <span class="kpi-num mono" data-count="5">5</span>
+            <span class="kpi-label">Perfiles con Acceso Seguro</span>
+            <span class="kpi-sub">Rectoría, Docentes, Orientación, Familias, Estudiantes</span>
+          </div>
+          <div class="kpi-card reveal">
+            <span class="kpi-num mono">0</span>
+            <span class="kpi-label">Instalaciones Requeridas</span>
+            <span class="kpi-sub">100% nube de alta velocidad · App móvil PWA</span>
+          </div>
+        </div>
+
+        <div class="compliance-bar reveal">
+          <span class="compliance-label">Diseñado para la normativa educativa colombiana:</span>
+          <div class="compliance-pills">
+            <span>Decreto 1290 · SIEE</span>
+            <span>Decreto 1421 · PIAR &amp; DUA</span>
+            <span>Ley 1620 · Convivencia</span>
+            <span>Ley 1581 · Protección de Datos</span>
+            <span>Estándar SIMAT</span>
+            <span>Alineado ICFES Saber 11°</span>
+          </div>
+        </div>
+
+        <!-- Tarjetas comparativas de los dos productos -->
+        <div class="ecosystem-intro reveal">
+          <div class="section-head centered">
+            <span class="section-kicker">Nuestro Ecosistema</span>
+            <h2>Dos plataformas diseñadas con obsesión por la calidad</h2>
+            <p>Adquiérelas de forma independiente o intégralas en un solo ecosistema institucional para liderar en gestión administrativa, seguimiento pedagógico e innovación STEM.</p>
+          </div>
+
+          <div class="dual-cards">
+            <article class="eco-card eco-card-aula">
+              <div class="eco-card-top">
+                <div class="eco-logo-badge">
+                  <img src="./assets/logos/nexoaula-logo.png" alt="Logo NexoAula" />
+                </div>
+                <span class="eco-tag eco-tag-blue">Gestión Escolar Integral</span>
+              </div>
+              <h3>NexoAula · Suite Escolar 2026</h3>
+              <p>Centraliza matrícula SIMAT, notas SIEE, boletines PDF, asistencia, horarios sin cruces, aula virtual, PIAR, convivencia Ley 1620, alertas tempranas SAT y app directa para familias bajo un único inicio de sesión.</p>
+              <ul class="eco-list">
+                <li>23 módulos conectados a una sola base de datos en la nube</li>
+                <li>Personalizado con el escudo, sigla, lema y escala SIEE de tu colegio</li>
+                <li>App móvil instalable (PWA) para acudientes y estudiantes</li>
+              </ul>
+              <div class="eco-card-actions">
+                <a href="#nexoaula" class="btn btn-primary">Explorar NexoAula</a>
+                <button type="button" class="btn btn-ghost-dark" data-select-plan="NexoAula — Suite Escolar Integral">Cotizar</button>
+              </div>
+            </article>
+
+            <article class="eco-card eco-card-exp">
+              <div class="eco-card-top">
+                <div class="eco-logo-badge eco-logo-square">
+                  <img src="./assets/logos/nexoexp-logo.jpeg" alt="Logo NexoExp" />
+                </div>
+                <span class="eco-tag eco-tag-cyan">Laboratorios Virtuales 2D &amp; 3D</span>
+              </div>
+              <h3>NexoExp · Ciencia y Conocimiento en Vivo</h3>
+              <p>Convierte cualquier aula o computador en un laboratorio científico interactivo de última generación: simuladores de Física 2D y 3D WebGL (Three.js), Matemáticas dinámicas y constructores inteligentes de Inglés y Lenguaje.</p>
+              <ul class="eco-list">
+                <li>55 laboratorios interactivos (8 entornos 3D inmersivos + 47 en 2D)</li>
+                <li>Modo Reto tipo ICFES Saber 11° y exportación de bitácoras CSV/Excel</li>
+                <li>Funciona al instante desde el navegador sin hardware costoso</li>
+              </ul>
+              <div class="eco-card-actions">
+                <a href="#nexoexp" class="btn btn-cyan">Explorar NexoExp 3D</a>
+                <button type="button" class="btn btn-ghost-light" data-select-plan="NexoExp — Laboratorios Virtuales 2D y 3D">Cotizar</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 1: NEXOAULA — SUITE ESCOLAR INTEGRAL
+         ===================================================================== -->
+    <section class="product-section product-nexoaula" id="nexoaula">
+      <div class="container">
+        <div class="product-header reveal">
+          <div class="product-header-left">
+            <div class="product-badge-row">
+              <span class="pill-brand pill-blue">Producto 01 · Gestión Institucional</span>
+              <span class="pill-outline">23 Módulos Conectados</span>
+            </div>
+            <h2>NexoAula: toda la operación del colegio sincronizada en tiempo real</h2>
+            <p>Olvídate de hojas de Excel dispersas, listas duplicadas y procesos manuales. El Directorio SIMAT alimenta automáticamente notas, asistencia, observador, PIAR, convivencia, alertas tempranas y comunicados a familias.</p>
+          </div>
+          <div class="product-header-logo">
+            <img src="./assets/logos/nexoaula-logo.png" alt="NexoAula Soluciones Educativas y Analítica de Datos" />
+          </div>
+        </div>
+
+        <!-- Visor interactivo de capturas reales de NexoAula -->
+        <div class="showcase-shell reveal">
+          <div class="showcase-tabs" id="naTabs" role="tablist" aria-label="Pantallas reales de NexoAula"></div>
+
+          <div class="showcase-grid">
+            <div class="showcase-screen-col">
+              <div class="browser-frame light-frame">
+                <div class="browser-chrome">
+                  <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="chrome-url mono" id="naScreenUrl">nexoaula.edu.co / portal</div>
+                  <button type="button" class="chrome-zoom" id="naZoomBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    <span>Ver grande</span>
+                  </button>
+                </div>
+                <div class="browser-viewport">
+                  <img id="naScreenImg" src="./assets/screenshots/nexoaula-portal.jpg" alt="Captura real de NexoAula" width="1440" height="900" loading="lazy" />
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-info-col">
+              <span class="info-kicker" id="naScreenBadge">Centro de Control</span>
+              <h3 id="naScreenTitle">Portal Institucional con KPIs en Vivo y 23 Módulos</h3>
+              <p id="naScreenCaption"></p>
+              <ul class="check-list" id="naScreenHighlights"></ul>
+              <div class="showcase-cta-row">
+                <a href="https://wa.me/573058122939?text=Hola%2C%20deseo%20una%20demostraci%C3%B3n%20en%20vivo%20de%20NexoAula%20para%20mi%20colegio." target="_blank" rel="noopener" class="btn btn-primary">Solicitar Demo de NexoAula</a>
+                <button type="button" class="btn btn-outline-slate" id="naOpenGalleryBtn">Ampliar imagen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagrama de arquitectura sincronizada -->
+        <div class="sync-architecture reveal">
+          <div class="sync-hub">
+            <span class="sync-hub-badge">Núcleo Único</span>
+            <strong>Directorio SIMAT + Inicio de Sesión Único</strong>
+            <p>Un cambio en matrícula, curso o carga académica se refleja al instante en los 23 módulos.</p>
+          </div>
+          <div class="sync-spokes">
+            <div class="sync-node">
+              <span class="sync-dot blue"></span>
+              <strong>Académico</strong>
+              <small>Notas, Boletines PDF, Aula Virtual, Comisiones y Analítica P1–P4</small>
+            </div>
+            <div class="sync-node">
+              <span class="sync-dot rose"></span>
+              <strong>Prevención e Inclusión</strong>
+              <small>Alertas SAT, PIAR Decreto 1421, Observador, Remisiones y Ley 1620</small>
+            </div>
+            <div class="sync-node">
+              <span class="sync-dot amber"></span>
+              <strong>Familias y Estudiantes</strong>
+              <small>App PWA móvil, comunicados con lectura confirmada y firmas digitales</small>
+            </div>
+            <div class="sync-node">
+              <span class="sync-dot emerald"></span>
+              <strong>Operación Directiva</strong>
+              <small>Horarios sin cruces, Actas, Calendario, Cartera y Control de Accesos</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explorador interactivo de los 23 módulos -->
+        <div class="modules-explorer reveal">
+          <div class="explorer-head">
+            <div>
+              <h3>Explora los 23 módulos incluidos en NexoAula</h3>
+              <p>Filtra por área de gestión para ver el alcance completo que recibe tu institución.</p>
+            </div>
+            <div class="filter-pills" id="naModuleFilters" role="tablist" aria-label="Filtrar módulos NexoAula">
+              <button type="button" class="filter-pill active" data-group="all">Todos (23)</button>
+              <button type="button" class="filter-pill" data-group="institucional">Institucional (6)</button>
+              <button type="button" class="filter-pill" data-group="academica">Académica (10)</button>
+              <button type="button" class="filter-pill" data-group="convivencia">Convivencia e Inclusión (5)</button>
+              <button type="button" class="filter-pill" data-group="familias">Familias (2)</button>
+            </div>
+          </div>
+          <div class="modules-grid" id="naModulesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2: NEXOEXP — LABORATORIOS VIRTUALES 2D Y 3D WEBGL (DARK STUDIO)
+         ===================================================================== -->
+    <section class="product-section product-nexoexp" id="nexoexp">
+      <div class="nexoexp-bg-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="product-header product-header-dark reveal">
+          <div class="product-header-left">
+            <div class="product-badge-row">
+              <span class="pill-brand pill-cyan">Producto 02 · Innovación STEM &amp; Humanidades</span>
+              <span class="pill-outline-dark">55 Laboratorios · 3D WebGL</span>
+            </div>
+            <h2>NexoExp: experimentación científica 2D y 3D que cautiva a tus estudiantes</h2>
+            <p>Un laboratorio virtual de precisión en el navegador de cada estudiante y en el proyector del docente. Física 3D con Three.js, Matemáticas dinámicas alineadas a ICFES Saber 11° y suites creativas de Inglés y Lengua Castellana.</p>
+          </div>
+          <div class="product-header-logo logo-exp-frame">
+            <img src="./assets/logos/nexoexp-logo.jpeg" alt="NexoExp Laboratorios Virtuales 2D y 3D" />
+          </div>
+        </div>
+
+        <!-- Visor interactivo oscuro de NexoExp -->
+        <div class="showcase-shell showcase-dark reveal">
+          <div class="showcase-tabs showcase-tabs-dark" id="neTabs" role="tablist" aria-label="Pantallas reales de NexoExp"></div>
+
+          <div class="showcase-grid">
+            <div class="showcase-screen-col">
+              <div class="browser-frame dark-frame">
+                <div class="browser-chrome">
+                  <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="chrome-url mono" id="neScreenUrl">nexoexp.edu.co / lab-3d</div>
+                  <button type="button" class="chrome-zoom" id="neZoomBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    <span>Ver grande</span>
+                  </button>
+                </div>
+                <div class="browser-viewport">
+                  <img id="neScreenImg" src="./assets/screenshots/nexoexp-3d-optica.jpg" alt="Captura real de NexoExp 3D WebGL" width="1440" height="900" loading="lazy" />
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-info-col">
+              <span class="info-kicker kicker-cyan" id="neScreenBadge">Física 3D · Three.js</span>
+              <h3 id="neScreenTitle">Óptica Geométrica, Ley de Snell y Dispersión en 3D</h3>
+              <p id="neScreenCaption"></p>
+              <ul class="check-list check-list-dark" id="neScreenHighlights"></ul>
+              <div class="showcase-cta-row">
+                <a href="https://wa.me/573058122939?text=Hola%2C%20quiero%20probar%20los%20laboratorios%20virtuales%202D%20y%203D%20de%20NexoExp%20en%20mi%20instituci%C3%B3n." target="_blank" rel="noopener" class="btn btn-cyan">Solicitar Demo de NexoExp</a>
+                <button type="button" class="btn btn-glass" id="neOpenGalleryBtn">Ampliar laboratorio</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catálogo curricular de las 4 asignaturas de NexoExp -->
+        <div class="areas-block reveal">
+          <div class="explorer-head explorer-head-dark">
+            <div>
+              <h3>Catálogo curricular completo: 4 áreas y 55 módulos interactivos</h3>
+              <p>Haz clic en cada asignatura para inspeccionar todos los laboratorios y motores incluidos.</p>
+            </div>
+          </div>
+          <div class="areas-grid" id="neAreasGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GALERÍA VISUAL COMPLETA DE PANTALLAS REALES (14 CAPTURAS + LIGHTBOX)
+         ===================================================================== -->
+    <section class="gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Evidencia Visual Real · Sin Simulaciones</span>
+            <h2>Mira la calidad exacta que recibirán tus directivos, docentes y estudiantes</h2>
+            <p>Todas las imágenes son capturas reales en alta resolución de nuestras plataformas en funcionamiento. Haz clic en cualquiera para inspeccionarla en detalle.</p>
+          </div>
+          <div class="filter-pills" id="galleryFilters" role="tablist" aria-label="Filtrar galería">
+            <button type="button" class="filter-pill active" data-filter="all">Todas (14)</button>
+            <button type="button" class="filter-pill" data-filter="nexoaula">NexoAula (5)</button>
+            <button type="button" class="filter-pill" data-filter="nexoexp">NexoExp 2D &amp; 3D (9)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DIFERENCIADORES Y CALIDAD TÉCNICA PARA INSTITUCIONES
+         ===================================================================== -->
+    <section class="why-section">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="section-kicker">Respaldo e Ingeniería</span>
+          <h2>¿Por qué las instituciones eligen nuestro ecosistema?</h2>
+          <p>Más que entregar un software, acompañamos la transformación digital completa de tu institución con tecnología rápida, segura y fácil de usar.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Seguridad institucional y cumplimiento Ley 1581</h3>
+            <p>Cada institución cuenta con datos aislados, autenticación individual por documento o correo, control estricto de permisos por perfil y protección de datos personales para menores y familias.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon gold">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Identidad propia del colegio</h3>
+            <p>Configuramos tu escudo, nombre oficial, sigla, lema, periodos lectivos y escala de valoración SIEE en toda la plataforma y en los boletines PDF.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Cero instalación y velocidad Cloudflare</h3>
+            <p>Funciona en computadores de sala de sistemas, tablets, celulares y televisores inteligentes con carga ultrarrápida desde cualquier conexión escolar.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Acompañamiento, migración y soporte directo</h3>
+            <p>Te ayudamos a migrar el directorio SIMAT y la carga académica desde Excel, capacitamos a directivos y docentes y brindamos soporte directo por WhatsApp.</p>
+          </article>
+
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-icon indigo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3>De los datos a la mejora real en resultados académicos</h3>
+            <p>Mientras <strong>NexoAula</strong> detecta a tiempo estudiantes en riesgo con el SAT y consolida el rendimiento P1–P4, <strong>NexoExp</strong> fortalece competencias científicas, matemáticas y comunicativas con práctica interactiva alineada a Prueba Saber 11°.</p>
+          </article>
+        </div>
+
+        <!-- Proceso de implementación en 3 pasos -->
+        <div class="timeline-card reveal">
+          <div class="timeline-head">
+            <span class="section-kicker">Puesta en marcha ágil</span>
+            <h3>Tu institución operando en días, no en meses</h3>
+          </div>
+          <div class="timeline-steps">
+            <div class="t-step">
+              <span class="t-num mono">01</span>
+              <h4>Demostración y diagnóstico</h4>
+              <p>Revisamos contigo el tamaño de matrícula, modelo SIEE y necesidades específicas de tu colegio.</p>
+            </div>
+            <div class="t-step">
+              <span class="t-num mono">02</span>
+              <h4>Personalización y cargue</h4>
+              <p>Configuramos tu identidad institucional, directorio SIMAT, carga docente y acceso a laboratorios.</p>
+            </div>
+            <div class="t-step">
+              <span class="t-num mono">03</span>
+              <h4>Capacitación y lanzamiento</h4>
+              <p>Entrenamos a tu equipo directivo y docente, entregamos guías rápidas y acompañamos el arranque.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PLANES INSTITUCIONALES
+         ===================================================================== -->
+    <section class="plans-section" id="planes">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="section-kicker">Soluciones a la Medida de tu Matrícula</span>
+          <h2>Planes institucionales flexibles para colegios públicos y privados</h2>
+          <p>Ajustamos la licencia anual al número de estudiantes de tu institución, sin costos ocultos por servidor ni cobros por actualización.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card reveal">
+            <div class="plan-head">
+              <span class="plan-tag cyan">Innovación en Aula</span>
+              <h3>NexoExp · Laboratorios 2D &amp; 3D</h3>
+              <p>Ideal para fortalecer Ciencias Naturales, Física, Matemáticas, Inglés y Lengua Castellana con experimentación interactiva.</p>
+            </div>
+            <ul class="plan-features">
+              <li>55 laboratorios interactivos (47 en 2D + 8 en 3D WebGL)</li>
+              <li>Física 2D/3D, Matemáticas (6 ramas), Inglés y Lenguaje</li>
+              <li>Modo Reto tipo ICFES Saber 11° y exportación CSV/Excel</li>
+              <li>Portal institucional en modo claro y modo estudio oscuro</li>
+              <li>Acceso ilimitado para docentes y estudiantes desde cualquier equipo</li>
+            </ul>
+            <button type="button" class="btn btn-outline-slate btn-block" data-select-plan="NexoExp — Laboratorios Virtuales 2D y 3D">Cotizar NexoExp</button>
+          </article>
+
+          <article class="plan-card plan-featured reveal">
+            <div class="plan-ribbon">Más Elegido por Colegios</div>
+            <div class="plan-head">
+              <span class="plan-tag gold">Transformación Integral</span>
+              <h3>Ecosistema Completo</h3>
+              <p><strong>NexoAula + NexoExp</strong> integrados: gestión escolar total, analítica preventiva y los 55 laboratorios virtuales 2D y 3D.</p>
+            </div>
+            <ul class="plan-features">
+              <li><strong>Todo lo incluido en NexoAula (23 módulos)</strong></li>
+              <li><strong>Todo lo incluido en NexoExp (55 laboratorios 2D &amp; 3D)</strong></li>
+              <li>Personalización completa con escudo, colores y SIEE del colegio</li>
+              <li>Migración inicial de matrícula SIMAT y carga académica</li>
+              <li>App PWA para familias y estudiantes + capacitación docente</li>
+              <li>Soporte prioritario directo por WhatsApp</li>
+            </ul>
+            <button type="button" class="btn btn-whatsapp btn-block" data-select-plan="Ecosistema Completo (NexoAula + NexoExp)">Solicitar Propuesta Integral</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <div class="plan-head">
+              <span class="plan-tag blue">Gestión Escolar</span>
+              <h3>NexoAula · Suite Escolar</h3>
+              <p>Solución completa para unificar dirección académica, convivencia, inclusión, orientación y comunicación con familias.</p>
+            </div>
+            <ul class="plan-features">
+              <li>23 módulos conectados a un único directorio SIMAT</li>
+              <li>Notas SIEE, boletines oficiales PDF, asistencia y horarios</li>
+              <li>SAT Alertas Tempranas, PIAR Decreto 1421 y Ley 1620</li>
+              <li>Aula virtual para docentes/estudiantes y portal de familias</li>
+              <li>Seguridad por perfiles y respaldo continuo en la nube</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-select-plan="NexoAula — Suite Escolar Integral">Cotizar NexoAula</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PREGUNTAS FRECUENTES (FAQ)
+         ===================================================================== -->
+    <section class="faq-section">
+      <div class="container faq-container">
+        <div class="section-head centered reveal">
+          <span class="section-kicker">Preguntas Frecuentes</span>
+          <h2>Resolvemos las dudas clave de rectores y coordinadores</h2>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>¿Necesitamos comprar servidores o instalar programas en los computadores del colegio?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>No. Tanto <strong>NexoAula</strong> como <strong>NexoExp</strong> funcionan 100% desde el navegador web (Chrome, Edge, Safari) en computadores, portátiles, tablets y celulares. Tampoco requieren instalaciones complejas para los laboratorios 3D WebGL.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿La plataforma se personaliza con el nombre, escudo y escala de notas de nuestra institución?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>Sí. Configuramos el nombre oficial, escudo, sigla, lema, periodos académicos, jornadas y escala SIEE (Decreto 1290) de tu institución para que el portal, los boletines en PDF, las actas y las menciones de honor salgan listos con tu identidad.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Cómo se protege la información de estudiantes, docentes y familias?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>NexoAula opera con cuentas individuales, contraseñas cifradas, políticas de acceso por perfil (Row-Level Security) y aislamiento por institución bajo la Ley 1581. Las familias únicamente ven la información de sus propios hijos y las remisiones a orientación son confidenciales.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Podemos ver una demostración en vivo antes de tomar la decisión?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>¡Por supuesto! Agenda una demostración personalizada por videollamada o presencial escribiendo o llamando al <strong>305 812 2939</strong>. Te mostramos en vivo ambos productos para que tu equipo directivo y docente evalúe su calidad real.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Sirve tanto para instituciones oficiales (I.E.D. / I.E.) como para colegios privados?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>Sí. Incluye módulos normativos exigidos en instituciones oficiales (SIMAT, Decreto 1290, PIAR Decreto 1421, Ley 1620, SAT) y también cuenta con módulo opcional de Cartera y Pagos para colegios privados que lo requieran.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACTO Y COTIZADOR INTERACTIVO DIRECTO A WHATSAPP (305 812 2939)
+         ===================================================================== -->
+    <section class="contact-section" id="contacto">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-info">
+            <span class="section-kicker kicker-light">Contacto Comercial Directo</span>
+            <h2>Lleva NexoAula y NexoExp a tu institución educativa</h2>
+            <p>Escríbenos o llámanos hoy mismo para agendar una demostración en vivo y recibir una propuesta ajustada a tu matrícula.</p>
+
+            <div class="direct-phone-box">
+              <span class="phone-box-label">Línea comercial y WhatsApp directo</span>
+              <a href="tel:+573058122939" class="phone-box-value mono">305 812 2939</a>
+              <span class="phone-box-intl">Colombia · +57 305 812 2939</span>
+              <div class="phone-box-actions">
+                <a href="https://wa.me/573058122939?text=Hola%2C%20quiero%20agendar%20una%20demostraci%C3%B3n%20de%20NexoAula%20y%20NexoExp%20para%20mi%20instituci%C3%B3n." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Abrir WhatsApp</a>
+                <a href="tel:+573058122939" class="btn btn-glass btn-sm">Llamar ahora</a>
+                <button type="button" class="btn btn-glass btn-sm" data-copy-phone>Copiar número</button>
+              </div>
+            </div>
+
+            <div class="contact-logos-row">
+              <div class="mini-brand-pill">
+                <img src="./assets/logos/nexoaula-logo.png" alt="NexoAula" />
+                <span>NexoAula · 23 Módulos</span>
+              </div>
+              <div class="mini-brand-pill">
+                <img src="./assets/logos/nexoexp-logo.jpeg" alt="NexoExp" />
+                <span>NexoExp · 55 Labs 2D/3D</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="quote-form" id="quoteForm" novalidate>
+            <h3>Solicita tu demostración y cotización</h3>
+            <p class="form-sub">Completa estos datos y se abrirá un mensaje listo en WhatsApp hacia el <strong>305 812 2939</strong>.</p>
+
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="qInstitucion">Nombre de la institución educativa *</label>
+                <input id="qInstitucion" type="text" required placeholder="Ej. Colegio / Institución Educativa..." />
+              </div>
+
+              <div class="field">
+                <label for="qNombre">Tu nombre *</label>
+                <input id="qNombre" type="text" required placeholder="Nombre y apellido" />
+              </div>
+
+              <div class="field">
+                <label for="qCargo">Cargo</label>
+                <select id="qCargo">
+                  <option>Rector(a) / Dirección</option>
+                  <option>Coordinador(a) Académico / Convivencia</option>
+                  <option>Secretaría / Administración</option>
+                  <option>Docente / Jefe de Área</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qProducto">Solución de interés</label>
+                <select id="qProducto">
+                  <option>Ecosistema Completo (NexoAula + NexoExp)</option>
+                  <option>NexoAula — Suite Escolar Integral</option>
+                  <option>NexoExp — Laboratorios Virtuales 2D y 3D</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qEstudiantes">Estudiantes aproximados</label>
+                <select id="qEstudiantes">
+                  <option>Menos de 300 estudiantes</option>
+                  <option selected>Entre 300 y 700 estudiantes</option>
+                  <option>Entre 700 y 1.500 estudiantes</option>
+                  <option>Más de 1.500 estudiantes</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="qCiudad">Ciudad o municipio (opcional)</label>
+                <input id="qCiudad" type="text" placeholder="Ej. Bogotá, Medellín, Cali, Bucaramanga..." />
+              </div>
+
+              <div class="field field-full">
+                <label for="qMensaje">¿Qué te gustaría ver en la demostración? (opcional)</label>
+                <textarea id="qMensaje" rows="2" placeholder="Ej. Boletines SIEE, Alertas SAT, Laboratorios 3D de Física..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+              <span>Enviar Solicitud por WhatsApp (305 812 2939)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       PIE DE PÁGINA
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logos">
+          <img src="./assets/logos/nexoaula-logo.png" alt="NexoAula" />
+          <img src="./assets/logos/nexoexp-logo.jpeg" alt="NexoExp" />
+        </div>
+        <p class="footer-tagline"><strong>NexoAula &amp; NexoExp</strong> · Soluciones Educativas y Analítica de Datos. Tecnología escolar de alta calidad para instituciones educativas en Colombia.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Plataformas</h4>
+        <a href="#nexoaula">NexoAula · 23 Módulos</a>
+        <a href="#nexoexp">NexoExp · 55 Labs 2D &amp; 3D</a>
+        <a href="#galeria">Galería de Capturas Reales</a>
+        <a href="#planes">Planes Institucionales</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto Directo</h4>
+        <a href="tel:+573058122939" class="mono">Tel: +57 305 812 2939</a>
+        <a href="https://wa.me/573058122939?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20NexoAula%20y%20NexoExp." target="_blank" rel="noopener">WhatsApp: 305 812 2939</a>
+        <a href="#contacto">Agendar Demostración</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 NexoAula &amp; NexoExp · Soluciones Educativas y Analítica de Datos.</span>
+      <span>Atención comercial: <strong>305 812 2939</strong></span>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       ======================================================================= -->
+  <a href="https://wa.me/573058122939?text=Hola%2C%20estoy%20viendo%20la%20p%C3%A1gina%20de%20NexoAula%20y%20NexoExp%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp al 305 812 2939">
+    <span class="wa-float-pulse" aria-hidden="true"></span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+    <span class="wa-float-label">
+      <small>WhatsApp</small>
+      <strong class="mono">305 812 2939</strong>
+    </span>
+  </a>
+
+  <!-- =======================================================================
+       LIGHTBOX A PANTALLA COMPLETA PARA INSPECCIONAR CAPTURAS REALES
+       ======================================================================= -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <div class="lightbox-meta">
+          <span class="lb-tag" id="lbTag">NexoAula</span>
+          <h3 id="lbTitle">Captura de pantalla</h3>
+          <span class="lb-counter mono" id="lbCounter">1 / 14</span>
+        </div>
+        <div class="lightbox-actions">
+          <a href="https://wa.me/573058122939?text=Hola%2C%20me%20gust%C3%B3%20lo%20que%20vi%20en%20la%20galer%C3%ADa%20y%20deseo%20una%20demostraci%C3%B3n." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Cotizar esto</a>
+          <button type="button" class="lb-icon-btn" id="lbClose" aria-label="Cerrar visor">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Imagen anterior">‹</button>
+        <img id="lbImg" src="./assets/screenshots/nexoaula-portal.jpg" alt="Vista ampliada de la plataforma" />
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Imagen siguiente">›</button>
+      </div>
+
+      <p class="lightbox-desc" id="lbDesc"></p>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
